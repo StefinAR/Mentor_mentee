@@ -1,0 +1,38 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Mentee Dashboard</title>
+</head>
+<body>
+
+    <h1>Mentee Registration</h1>
+
+    <p>Welcome, {{ request.user.username }}</p>
+
+    <p>
+        Current Status: {{ profile.get_status_display }}
+    </p>
+
+    <p>
+        Completed Step: {{ profile.completed_step }}/3
+    </p>
+
+    {% if profile.status == "DRAFT" %}
+
+        <a href="{% url 'mentee_form_step' 1 %}">
+            {% if profile.completed_step > 0 %}
+                Continue Form
+            {% else %}
+                Start Form
+            {% endif %}
+        </a>
+
+    {% else %}
+
+        <p>Your form has been submitted.</p>
+
+    {% endif %}
+
+</body>
+</html>
