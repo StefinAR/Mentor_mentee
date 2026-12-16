@@ -46,11 +46,18 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
+
+    #Third-party applications
     'secured_fields',
-    'mentee_form',
     'rest_framework',
     'corsheaders',
+
+    #Project applications
+    'accounts',
+    'mentee_form',
 ]
+
+AUTH_USER_MODEL = 'accounts.User'
 
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
